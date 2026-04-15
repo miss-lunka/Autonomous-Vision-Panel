@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Роботты басқару панелі</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand-block">
+            <p class="eyebrow">Robot Control</p>
+            <h1>Autonomous Vision Panel</h1>
+        </div>
+        <div class="status-strip">
+            <article class="status-pill">
+                <span>Желі</span>
+                <strong id="connectionStatus" class="status-value status-disconnected">Қосылмаған</strong>
+            </article>
+            <article class="status-pill">
+                <span>Камера</span>
+                <strong id="cameraStatus" class="status-value status-disconnected">Камера іске қосылмаған</strong>
+            </article>
+            <article class="status-pill">
+                <span>Live</span>
+                <strong id="liveStatus" class="status-value status-disconnected">Тоқтатылған</strong>
+            </article>
+            <article class="status-pill status-pill-accent">
+                <span>Нысандар</span>
+                <strong id="objectCount" class="status-metric">0</strong>
+            </article>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="video-stage">
+            <div class="stage-head">
+                <div>
+                    <p class="stage-kicker">Live Feed</p>
+                    <h2 id="resultTitle">Бастапқы кадр</h2>
+                </div>
+                <div class="stage-meta">
+                    <strong id="modeBadge" class="mode-badge">mode=original</strong>
+                    <strong id="processedModeLabel" class="mode-badge mode-badge-soft">mode=original</strong>
+                </div>
+            </div>
+
+            <div class="video-frame">
+                <video id="sourceVideo" autoplay playsinline muted></video>
+                <img id="resultFrameImage" alt="Өңделген нәтиже">
+                <canvas id="overlayCanvas"></canvas>
+                <div id="resultFramePlaceholder" class="pipeline-placeholder">WebSocket қосылмаған</div>
+                <div class="video-overlay-top">
+                    <span id="captureStatus" class="chip chip-ghost">Кадр әлі түсірілген жоқ</span>
+                    <span id="responseStatus" class="chip chip-accent">Алдымен WebSocket-ке қосылыңыз және кадр түсіріңіз</span>
+                </div>
+                <div class="video-overlay-bottom">
+                    <span id="resultDescription" class="overlay-note">Камерадан тікелей бейне backend кідірісінсіз көрсетіледі</span>
+                </div>
+            </div>
+
+            <div class="hidden-capture-shell">
+                <canvas id="captureCanvas"></canvas>
+            </div>
+        </section>
+
+        <aside class="telemetry-rail">
+            <section class="rail-card telemetry-card">
+                <div class="rail-card-head">
+                    <span>Телеметрия</span>
+                    <strong id="objectCountMirror">0</strong>
+                </div>
+                <div id="objectsList" class="objects-list">Нысандар табылған жоқ</div>
+            </section>
+
+            <section class="rail-card robot-card">
+                <div class="rail-card-head">
+                    <span>Робот</span>
+                    <strong id="commandStatus">Күту режимі</strong>
+                </div>
+                <div class="robot-actions">
+                    <button id="startButton" disabled>Бастау</button>
+                    <button id="stopButton" disabled>Тоқтату</button>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <section class="control-dock">
+        <div class="dock-group dock-group-wide">
+            <label class="dock-field">
+                <span>WebSocket</span>
+                <input id="wsAddress" type="text" value="ws://localhost:8081">
+            </label>
+            <div class="dock-actions">
+                <button id="connectButton">Қосылу</button>
+                <button id="disconnectButton" disabled>Ажырату</button>
+            </div>
+        </div>
+
+        <div class="dock-group">
+            <label class="dock-field">
+                <span>Режим</span>
+                <select id="modeSelect">
+                    <option value="original" selected>Бастапқы кадр</option>
+                    <option value="mask">Маска</option>
+                    <option value="mask_boxes">Маска + анықтау</option>
+                    <option value="detection">Анықтау</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="dock-group">
+            <label class="dock-field">
+                <span>Камера</span>
+                <select id="cameraSelect">
+                    <option value="">Камералар жүктелуде...</option>
+                </select>
+            </label>
+            <div class="dock-actions">
+                <button id="startCameraButton">Қосу</button>
+                <button id="stopCameraButton" disabled>Тоқтату</button>
+            </div>
+        </div>
+
+        <div class="dock-group">
+            <span class="dock-label">Live</span>
+            <div class="dock-actions">
+                <button id="startStreamingButton" disabled>Бастау</button>
+                <button id="stopStreamingButton" disabled>Тоқтату</button>
+            </div>
+        </div>
+    </section>
+
+    <details class="debug-drawer">
+        <summary>Техникалық режим</summary>
+        <div class="debug-actions">
+            <button id="captureFrameButton" disabled>Жергілікті кадр түсіру</button>
+            <button id="sendFrameButton" disabled>Кадрды backend-ке жіберу</button>
+        </div>
+        <div id="debugLog" class="debug-log"></div>
+    </details>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

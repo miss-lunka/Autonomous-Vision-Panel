@@ -1,0 +1,7 @@
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/RobotControlApplication.java
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/model/DetectedObject.java
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/model/ProcessingResponse.java
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/server/RobotWebSocketServer.java
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/server/StaticFileServer.java
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/service/CommandService.java
+/Users/ay_maksatqyzy/Documents/new_project/backend/src/main/java/kz/diploma/robot/service/FrameProcessingService.java

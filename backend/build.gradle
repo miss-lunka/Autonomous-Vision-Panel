@@ -1,0 +1,20 @@
+plugins {
+    id 'application'
+}
+
+group = 'kz.diploma'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'kz.diploma.robot.RobotControlApplication'
+}
